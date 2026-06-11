@@ -1,611 +1,559 @@
 @extends('layouts.admin')
 
 @section('content')
-<div class="content-wrapper">
-    <div class="container-fluid">
-        <div class="card-body">
+<div class="fb-wrapper">
 
-            <div class="mb-3" style="width: 60%;">
-                <input type="text" id="formTitle" maxlength="200"
-                       class="form-control form-control-lg"
-                       placeholder="Untitled Form">
+    {{-- ═══ Preview Mode Banner ═══ --}}
+    <div id="fbPreviewBanner" class="fb-preview-banner">
+        🔍 Preview Mode — You are viewing how the form will appear to users
+    </div>
 
-                <small class="text-muted">
-                    <span id="titleCount">0</span>/200 characters
-                </small>
+    {{-- ═══ Header ═══ --}}
+    <header class="fb-header">
+        <div class="fb-header-inner">
 
-                <div class="text-muted mt-1">
-                    Submission URL:  <a href="#">{{ $title }}</a>
-                </div>
-            </div>
-
-            <ul class="nav nav-tabs mb-4">
-                <li class="nav-item">
-                    <a class="nav-link active" href="#">Form Editor</a>
-                </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="#">Settings</a>
-                </li>
-            </ul>
-
-            <div class="row">
-                <div class="col-md-8">
-                    <div id="dropCanvas" class="border border-dashed rounded p-4 bg-light" style="min-height: 400px;">
-                        <div id="emptyState" class="text-center text-muted mt-5">
-                            Drag elements from the right panel to build your form →
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm">
-                        <div class="card-body">
-
-                            <ul class="nav nav-pills mb-3">
-                                <li class="nav-item">
-                                    <button id="addFieldsTab" class="nav-link active" type="button">Add Fields</button>
-                                </li>
-                                <li class="nav-item">
-                                    <button id="fieldOptionsTab" class="nav-link" type="button">Field Options</button>
-                                </li>
-                            </ul>
-
-                            <div id="addFieldsPanel" class="row g-2">
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="text">Text Input</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="textarea">Text Area</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="number">Number Input</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="email">Email Input</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="phone">Phone Input</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="dropdown">Dropdown</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="radio">Radio Buttons</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="checkbox">Checkboxes</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="date">Date Picker</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="file">File Upload</div></div>
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="title">Title</div></div>
-
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="description">Description</div></div>
-
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="newline">New Line</div></div>
-
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="pagebreak">Page Break</div></div>
-
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="hidden">Hidden Field</div></div>
-
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="state">State</div></div>
-
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="city">City</div></div>
-
-                                <div class="col-6"><div class="field-tile" draggable="true" data-type="statecity">State & City</div></div>
-                            </div>
-
-                            <div id="fieldOptionsPanel" class="d-none">
-                                <h6>Field Options</h6>
-
-                                <label class="form-label">Label</label>
-                                <input type="text" id="optionLabel" class="form-control mb-3">
-
-                                <label class="form-label">Placeholder</label>
-                                <input type="text" id="optionPlaceholder" class="form-control mb-3">
-
-                                <label class="form-label">CSS Class</label>
-                                <input type="text" id="optionClass" class="form-control mb-3">
-
-                                <div class="form-check mb-3">
-                                    <input type="checkbox" id="optionRequired" class="form-check-input">
-                                    <label class="form-check-label" for="optionRequired">Required</label>
-                                </div>
-
-                                <button class="btn btn-danger w-100" onclick="deleteField(selectedFieldId)">
-                                    Remove Element
-                                </button>
-                            </div>
-							<div id="textConfigWrapper">
-								<label class="form-label">Min Characters</label>
-								<input type="number" id="optionMin" class="form-control mb-3">
-
-								<label class="form-label">Max Characters</label>
-								<input type="number" id="optionMax" class="form-control mb-3">
-
-								<label class="form-label">Default Value</label>
-								<input type="text" id="optionDefault" class="form-control mb-3">
-							</div>
-							<div id="optionsWrapper" class="d-none mb-3">
-								<label class="form-label">Options</label>
-
-								<div id="optionsList"></div>
-
-								<button type="button"
-										class="btn btn-sm btn-outline-primary mt-2"
-										onclick="addOption()">
-									+ Add Option
-								</button>
-							</div>
-
-                        </div>
+            {{-- Title Input --}}
+            <div class="fb-title-row">
+                <div class="fb-title-input-wrapper">
+                    <input
+                        type="text"
+                        id="fbFormTitle"
+                        class="fb-title-input"
+                        maxlength="200"
+                        placeholder="Untitled Form"
+                        autocomplete="off"
+                    >
+                    <div class="fb-title-meta">
+                        <span class="fb-char-counter">
+                            <span id="fbTitleCount">0</span>/200 characters
+                        </span>
+                        <span class="fb-submission-url">
+                            Submission URL: <a href="javascript:void(0)">{{ url('/forms/submit') }}</a>
+                        </span>
                     </div>
                 </div>
             </div>
 
-            <div class="d-flex justify-content-between mt-4">
-                <button class="btn btn-outline-secondary" id="cancelBtn">Cancel</button>
-                <button class="btn btn-primary" id="nextBtn">Next</button>
-            </div>
-
+            {{-- Tab Navigation --}}
+            <nav class="fb-tabs">
+                <button type="button" class="fb-tab fb-tab-active" data-tab="editor">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px;">
+                        <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                        <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                    </svg>
+                    Form Editor
+                </button>
+                <button type="button" class="fb-tab" data-tab="settings">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-2px;margin-right:4px;">
+                        <circle cx="12" cy="12" r="3"/>
+                        <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                    </svg>
+                    Settings
+                </button>
+            </nav>
         </div>
-    </div>
-</div>
-<div class="modal fade" id="jsonModal" tabindex="-1">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
+    </header>
 
-            <div class="modal-header">
-                <h5 class="modal-title">Form JSON Schema</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-            </div>
+    {{-- ═══ Main Content Grid ═══ --}}
+    <main class="fb-content">
 
-            <div class="modal-body">
-                <pre id="jsonOutput"
-                     style="max-height:500px;overflow:auto;background:#f8f9fa;padding:15px;border-radius:5px;">
-                </pre>
-            </div>
-
-        </div>
-    </div>
-</div>
-</div>
-<style>
-    .field-tile {
-        border: 1px solid #ddd;
-        background: #fff;
-        padding: 12px;
-        border-radius: 8px;
-        cursor: grab;
-        text-align: center;
-        font-size: 14px;
-    }
-
-    .field-tile:hover {
-        background: #f1f5ff;
-        border-color: #0d6efd;
-    }
-
-    .border-dashed {
-        border-style: dashed !important;
-    }
-	.content-wrapper {
-        margin-left: 260px !important;
-        padding: 20px;
-        padding-top: 60px !important; /* Fix top navbar overlap */
-        min-height: 100vh;
-        box-sizing: border-box;
-    }
-
-    @media (max-width: 1024px) {
-        .content-wrapper {
-            margin-left: 0 !important;
-            padding: 15px;
-            padding-top: 80px !important;
-        }
-    }
-
-    .form-builder-card {
-        max-width: 100%;
-        overflow: hidden;
-    }
-
-    #dropCanvas {
-        min-height: 420px;
-        background: #f8f9fc !important;
-    }
-
-    .field-card {
-        background: #fff;
-        border: 1px solid #0d6efd;
-        border-radius: 10px;
-    }
-
-    #dropCanvas.drag-over {
-        border: 2px dashed #0d6efd !important;
-        background: #eef5ff !important;
-    }
-</style>
-
-<script>
-    let draggedFieldType = null;
-    let formFields = [];
-    let selectedFieldId = null;
-
-    const fieldLabels = {
-        text: 'Text Input',
-        textarea: 'Text Area',
-        number: 'Number Input',
-        email: 'Email Input',
-        phone: 'Phone Input',
-        dropdown: 'Dropdown',
-        radio: 'Radio Buttons',
-        checkbox: 'Checkboxes',
-        date: 'Date Picker',
-        file: 'File Upload',
-        title: 'Title',
-        description: 'Description',
-        newline: 'New Line',
-        pagebreak: 'Page Break',
-        hidden: 'Hidden Field',
-        state: 'State',
-        city: 'City',
-        statecity: 'State & City',
-    };
-
-    document.getElementById('formTitle').addEventListener('input', function () {
-        document.getElementById('titleCount').innerText = this.value.length;
-    });
-
-    document.querySelectorAll('.field-tile').forEach(tile => {
-        tile.addEventListener('dragstart', function () {
-            draggedFieldType = this.dataset.type;
-        });
-    });
-
-    const dropCanvas = document.getElementById('dropCanvas');
-
-    dropCanvas.addEventListener('dragover', function (e) {
-        e.preventDefault();
-        dropCanvas.classList.add('drag-over');
-    });
-
-    dropCanvas.addEventListener('dragleave', function () {
-        dropCanvas.classList.remove('drag-over');
-    });
-
-    dropCanvas.addEventListener('drop', function (e) {
-        e.preventDefault();
-
-        if (!draggedFieldType) return;
-
-        const newField = {
-            id: Date.now(),
-            type: draggedFieldType,
-            label: fieldLabels[draggedFieldType],
-            placeholder: '',
-            cssClass: '',
-            required: false,
-            options: ['Option 1', 'Option 2'],
-            min: '',
-            max: '',
-            defaultValue: '',
-        };
-
-        formFields.push(newField);
-        renderFields();
-    });
-
-    function renderOptionsList(field) {
-        const optionsList = document.getElementById('optionsList');
-        optionsList.innerHTML = '';
-
-        field.options.forEach((option, index) => {
-            optionsList.innerHTML += `
-                <div class="input-group mb-2">
-                    <input type="text"
-                        class="form-control"
-                        value="${option}"
-                        oninput="updateOption(${index}, this.value)">
-
-                    <button type="button"
-                            class="btn btn-outline-danger"
-                            onclick="removeOption(${index})">
-                        ×
+        {{-- ─── Left: Canvas ─── --}}
+        <div>
+            {{-- Toolbar --}}
+            <div class="fb-toolbar">
+                <div class="fb-toolbar-left">
+                    <button type="button" id="fbUndoBtn" class="fb-toolbar-btn fb-tooltip" data-tooltip="Undo (Ctrl+Z)" disabled>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="1 4 1 10 7 10"/>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>
+                        </svg>
                     </button>
-                </div>`;
-        });
-    }
+                    <button type="button" id="fbRedoBtn" class="fb-toolbar-btn fb-tooltip" data-tooltip="Redo (Ctrl+Y)" disabled>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="23 4 23 10 17 10"/>
+                            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                        </svg>
+                    </button>
+                    <span class="fb-toolbar-divider"></span>
+                    <button type="button" id="fbPreviewBtn" class="fb-toolbar-btn fb-tooltip" data-tooltip="Preview Form">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+                <div class="fb-toolbar-right">
+                    <span id="fbFieldCount" class="fb-field-count">0 fields</span>
+                </div>
+            </div>
 
-    function updateOption(index, value) {
-        const field = formFields.find(item => item.id === selectedFieldId);
-        if (!field) return;
+            {{-- Canvas Drop Area --}}
+            <div id="fbCanvas" class="fb-canvas">
+                <div id="fbEmptyState" class="fb-canvas-empty">
+                    <div class="fb-canvas-empty-icon">
+                        <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <polyline points="17 1 21 5 17 9"/>
+                            <path d="M3 11V9a4 4 0 0 1 4-4h14"/>
+                            <polyline points="7 23 3 19 7 15"/>
+                            <path d="M21 13v2a4 4 0 0 1-4 4H3"/>
+                        </svg>
+                    </div>
+                    <h4>Build Your Form</h4>
+                    <p>Drag elements from the right panel to build your form →</p>
+                </div>
+                <div id="fbCanvasFields" style="display:none;"></div>
+            </div>
 
-        field.options[index] = value;
-        renderFields();
-    }
+            {{-- Preview Form (hidden by default) --}}
+            <div id="fbPreviewForm" class="fb-preview-form"></div>
+        </div>
 
-    function addOption() {
-        const field = formFields.find(item => item.id === selectedFieldId);
-        if (!field) return;
+        {{-- ─── Right: Panel ─── --}}
+        <aside class="fb-right-panel">
+            <div class="fb-right-header">
+                <div class="fb-right-tabs">
+                    <button type="button" id="fbAddFieldsTab" class="fb-right-tab fb-right-tab-active">
+                        Add Fields
+                    </button>
+                    <button type="button" id="fbOptionsTab" class="fb-right-tab">
+                        Field Options
+                    </button>
+                </div>
+            </div>
 
-        field.options.push('New Option');
-        renderOptionsList(field);
-        renderFields();
-    }
+            <div class="fb-right-body">
 
-    function removeOption(index) {
-        const field = formFields.find(item => item.id === selectedFieldId);
-        if (!field) return;
+                {{-- ─── Add Fields Panel ─── --}}
+                <div id="fbAddFieldsPanel" class="fb-palette-grid">
 
-        field.options.splice(index, 1);
-        renderOptionsList(field);
-        renderFields();
-    }
+                    <div class="fb-palette-section">Input Fields</div>
 
-    function renderFields() {
-        dropCanvas.innerHTML = '';
+                    <div class="fb-palette-tile" draggable="true" data-type="text">
+                        <span class="fb-palette-tile-icon fb-icon-input">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Text Input</span>
+                    </div>
 
-        if (formFields.length === 0) {
-            dropCanvas.innerHTML = `
-                <div id="emptyState" class="text-center text-muted mt-5">
-                    Drag elements from the right panel to build your form →
-                </div>`;
-            return;
-        }
+                    <div class="fb-palette-tile" draggable="true" data-type="textarea">
+                        <span class="fb-palette-tile-icon fb-icon-text">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Text Area</span>
+                    </div>
 
-        formFields.forEach(field => {
-            const card = document.createElement('div');
-            card.className = 'field-card p-3 mb-3';
+                    <div class="fb-palette-tile" draggable="true" data-type="number">
+                        <span class="fb-palette-tile-icon fb-icon-number">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Number</span>
+                    </div>
 
-            card.innerHTML = `
-                <div class="d-flex justify-content-between mb-2">
-                    <strong>
-                        ${field.label}
-                        ${field.required ? '<span class="text-danger">*</span>' : ''}
-                    </strong>
-                    <div>
-                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="moveUp(${field.id})">⬆️</button>
+                    <div class="fb-palette-tile" draggable="true" data-type="email">
+                        <span class="fb-palette-tile-icon fb-icon-email">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Email</span>
+                    </div>
 
-                        <button type="button" class="btn btn-sm btn-outline-primary" onclick="moveDown(${field.id})">⬇️</button>
+                    <div class="fb-palette-tile" draggable="true" data-type="phone">
+                        <span class="fb-palette-tile-icon fb-icon-phone">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Phone</span>
+                    </div>
 
-                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="editField(${field.id})">✏️</button>
+                    <div class="fb-palette-section">Choice Fields</div>
 
-                        <button type="button" class="btn btn-sm btn-outline-secondary" onclick="duplicateField(${field.id})">📄</button>
+                    <div class="fb-palette-tile" draggable="true" data-type="dropdown">
+                        <span class="fb-palette-tile-icon fb-icon-dropdown">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Dropdown</span>
+                    </div>
 
-                        <button type="button" class="btn btn-sm btn-outline-danger" onclick="deleteField(${field.id})">🗑️</button>
+                    <div class="fb-palette-tile" draggable="true" data-type="radio">
+                        <span class="fb-palette-tile-icon fb-icon-radio">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4" fill="currentColor"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Radio</span>
+                    </div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="checkbox">
+                        <span class="fb-palette-tile-icon fb-icon-checkbox">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Checkboxes</span>
+                    </div>
+
+                    <div class="fb-palette-section">Other Fields</div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="date">
+                        <span class="fb-palette-tile-icon fb-icon-date">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Date Picker</span>
+                    </div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="file">
+                        <span class="fb-palette-tile-icon fb-icon-file">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">File Upload</span>
+                    </div>
+
+                    <div class="fb-palette-section">Layout Elements</div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="title">
+                        <span class="fb-palette-tile-icon fb-icon-title">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3v18"/><path d="M18 3v18"/><path d="M6 12h12"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Title</span>
+                    </div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="description">
+                        <span class="fb-palette-tile-icon fb-icon-desc">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="17" y1="10" x2="3" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="17" y1="18" x2="3" y2="18"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Description</span>
+                    </div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="newline">
+                        <span class="fb-palette-tile-icon fb-icon-misc">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 18L21 14L17 10"/><path d="M3 6h18"/><path d="M3 14h18"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">New Line</span>
+                    </div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="pagebreak">
+                        <span class="fb-palette-tile-icon fb-icon-misc">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Page Break</span>
+                    </div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="hidden">
+                        <span class="fb-palette-tile-icon fb-icon-misc">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">Hidden</span>
+                    </div>
+
+                    <div class="fb-palette-section">Location Fields</div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="state">
+                        <span class="fb-palette-tile-icon fb-icon-location">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">State</span>
+                    </div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="city">
+                        <span class="fb-palette-tile-icon fb-icon-location">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l8-4v18"/><path d="M19 21V11l-6-4"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">City</span>
+                    </div>
+
+                    <div class="fb-palette-tile" draggable="true" data-type="statecity">
+                        <span class="fb-palette-tile-icon fb-icon-location">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                        </span>
+                        <span class="fb-palette-tile-name">State & City</span>
                     </div>
                 </div>
-                ${getFieldPreview(field)}`;
 
-            dropCanvas.appendChild(card);
-        });
-    }
+                {{-- ─── Field Options Panel ─── --}}
+                <div id="fbOptionsPanel" class="fb-options-panel">
 
-    function getFieldPreview(field) {
-        if (field.type === 'textarea') {
-            return `<textarea class="form-control ${field.cssClass}" placeholder="${field.placeholder}" disabled></textarea>`;
-        }
+                    <div class="fb-option-group">
+                        <label class="fb-option-label" for="fbOptLabel">Label</label>
+                        <input type="text" id="fbOptLabel" class="fb-option-input" placeholder="Field label">
+                    </div>
 
-    if (field.type === 'dropdown') {
-        return `
-            <select class="form-control ${field.cssClass}" disabled>
-                ${field.options.map(option => `<option>${option}</option>`).join('')}
-            </select>
-        `;
-    }
+                    <div id="fbPlaceholderGroup" class="fb-option-group" style="display:none;">
+                        <label class="fb-option-label" for="fbOptPlaceholder">Placeholder</label>
+                        <input type="text" id="fbOptPlaceholder" class="fb-option-input" placeholder="Placeholder text">
+                    </div>
 
-    if (field.type === 'radio') {
-        return `
-            <div class="${field.cssClass}">
-                ${field.options.map(option => `
-                    <label class="me-3">
-                        <input type="radio" disabled> ${option}
-                    </label>
-                `).join('')}
-            </div>
-        `;
-    }
+                    <div class="fb-toggle-row">
+                        <span class="fb-toggle-label">Required</span>
+                        <label class="fb-toggle">
+                            <input type="checkbox" id="fbOptRequired">
+                            <span class="fb-toggle-slider"></span>
+                        </label>
+                    </div>
 
-    if (field.type === 'checkbox') {
-        return `
-            <div class="${field.cssClass}">
-                ${field.options.map(option => `
-                    <label class="me-3">
-                        <input type="checkbox" disabled> ${option}
-                    </label>
-                `).join('')}
-            </div>
-        `;
-    }
+                    <div class="fb-option-group">
+                        <label class="fb-option-label" for="fbOptCssClass">CSS Class</label>
+                        <input type="text" id="fbOptCssClass" class="fb-option-input" placeholder="custom-class">
+                    </div>
 
-    if (field.type === 'date') {
-        return `<input type="date" class="form-control ${field.cssClass}" disabled>`;
-    }
+                    <div id="fbDefaultGroup" class="fb-option-group" style="display:none;">
+                        <label class="fb-option-label" for="fbOptDefault">Default Value</label>
+                        <input type="text" id="fbOptDefault" class="fb-option-input" placeholder="Default value">
+                    </div>
 
-    if (field.type === 'file') {
-        return `<input type="file" class="form-control ${field.cssClass}" disabled>`;
-    }
-    if (field.type === 'title') {
-        return `<h3>${field.label}</h3>`;
-    }
+                    <div id="fbMinMaxGroup" style="display:none;">
+                        <div class="fb-option-group">
+                            <label class="fb-option-label" for="fbOptMin">Min Characters</label>
+                            <input type="number" id="fbOptMin" class="fb-option-input" placeholder="0" min="0">
+                        </div>
+                        <div class="fb-option-group">
+                            <label class="fb-option-label" for="fbOptMax">Max Characters</label>
+                            <input type="number" id="fbOptMax" class="fb-option-input" placeholder="0" min="0">
+                        </div>
+                    </div>
 
-    if (field.type === 'description') {
-        return `<p>${field.defaultValue || 'Description Text'}</p>`;
-    }
+                    <div id="fbOptionsGroup" class="fb-option-manager" style="display:none;">
+                        <label class="fb-option-label">Options</label>
+                        <div id="fbOptionsList"></div>
+                        <button type="button" id="fbAddOptionBtn" class="fb-add-option-btn">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                            </svg>
+                            Add Option
+                        </button>
+                    </div>
 
-    if (field.type === 'newline') {
-        return `<br>`;
-    }
-
-    if (field.type === 'pagebreak') {
-        return `<hr style="border-top:2px dashed #999;">`;
-    }
-
-    if (field.type === 'hidden') {
-        return `
-            <input type="text"
-                class="form-control"
-                value="${field.defaultValue || ''}"
-                disabled>
-        `;
-    }
-
-    if (field.type === 'state') {
-        return `
-            <select class="form-control" disabled>
-                <option>Gujarat</option>
-                <option>Maharashtra</option>
-            </select>
-        `;
-    }
-
-    if (field.type === 'city') {
-        return `
-            <select class="form-control" disabled>
-                <option>Ahmedabad</option>
-                <option>Rajkot</option>
-            </select>
-        `;
-    }
-
-    if (field.type === 'statecity') {
-        return `
-            <div class="row">
-                <div class="col-md-6">
-                    <select class="form-control" disabled>
-                        <option>State</option>
-                    </select>
-                </div>
-                <div class="col-md-6">
-                    <select class="form-control" disabled>
-                        <option>City</option>
-                    </select>
+                    <button type="button" id="fbRemoveElementBtn" class="fb-remove-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"/>
+                            <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+                        </svg>
+                        Remove Element
+                    </button>
                 </div>
             </div>
-        `;
-    }
+        </aside>
 
-        return `<input type="${field.type}" class="form-control ${field.cssClass}" placeholder="${field.placeholder}" disabled>`;
-    }
+        {{-- ─── Settings Panel ─── --}}
+        <div class="fb-settings-panel" id="fbSettingsPanel">
+            <!-- Card 1: General Settings -->
+            <div class="fb-settings-card">
+                <div class="fb-settings-card-header">
+                    <div class="fb-settings-card-icon fb-sicon-general">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="fb-settings-card-title">General Settings</h4>
+                        <p class="fb-settings-card-desc">Configure your form name, description, and custom styling rules.</p>
+                    </div>
+                </div>
+                <div class="fb-settings-card-body">
+                    <div class="fb-settings-row">
+                        <div class="fb-settings-field">
+                            <label class="fb-settings-label" for="settingsFormName">Form Name</label>
+                            <input type="text" id="settingsFormName" class="fb-settings-input" placeholder="Enter form name">
+                        </div>
+                        <div class="fb-settings-field">
+                            <label class="fb-settings-label" for="settingsCssClass">Custom CSS Class</label>
+                            <input type="text" id="settingsCssClass" class="fb-settings-input" placeholder="e.g. contact-form, newsletter">
+                        </div>
+                    </div>
+                    <div class="fb-settings-row fb-settings-full">
+                        <div class="fb-settings-field">
+                            <label class="fb-settings-label" for="settingsFormDesc">Form Description</label>
+                            <textarea id="settingsFormDesc" class="fb-settings-input fb-settings-textarea" placeholder="Describe the purpose of this form..."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-    function editField(id) {
-        selectedFieldId = id;
+            <!-- Card 2: Notifications -->
+            <div class="fb-settings-card">
+                <div class="fb-settings-card-header">
+                    <div class="fb-settings-card-icon fb-sicon-notify">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="fb-settings-card-title">Notification Settings</h4>
+                        <p class="fb-settings-card-desc">Set up who receives submission alerts and what they look like.</p>
+                    </div>
+                </div>
+                <div class="fb-settings-card-body">
+                    <div class="fb-settings-row">
+                        <div class="fb-settings-field">
+                            <label class="fb-settings-label" for="settingsNotifyEmail">Notification Email</label>
+                            <input type="email" id="settingsNotifyEmail" class="fb-settings-input" placeholder="admin@example.com">
+                        </div>
+                        <div class="fb-settings-field">
+                            <label class="fb-settings-label" for="settingsNotifySubject">Email Subject Line</label>
+                            <input type="text" id="settingsNotifySubject" class="fb-settings-input" placeholder="New submission received">
+                        </div>
+                    </div>
+                    <div class="fb-settings-toggle-row">
+                        <div class="fb-settings-toggle-info">
+                            <h5 class="fb-settings-toggle-title">Enable Autoresponder</h5>
+                            <p class="fb-settings-toggle-desc">Automatically send a confirmation receipt email to the user upon submission.</p>
+                        </div>
+                        <label class="fb-toggle">
+                            <input type="checkbox" id="settingsAutoresponder">
+                            <span class="fb-toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
 
-        const field = formFields.find(item => item.id === id);
-        const isOptionField = ['dropdown', 'radio', 'checkbox'].includes(field.type);
-        if (!field) return;
+            <!-- Card 3: Confirmations -->
+            <div class="fb-settings-card">
+                <div class="fb-settings-card-header">
+                    <div class="fb-settings-card-icon fb-sicon-confirm">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                            <polyline points="22 4 12 14.01 9 11.01"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="fb-settings-card-title">Confirmation Settings</h4>
+                        <p class="fb-settings-card-desc">Decide what happens when a visitor completes and submits your form.</p>
+                    </div>
+                </div>
+                <div class="fb-settings-card-body">
+                    <div class="fb-settings-row">
+                        <div class="fb-settings-field">
+                            <label class="fb-settings-label" for="settingsConfirmType">Confirmation Action</label>
+                            <select id="settingsConfirmType" class="fb-settings-input fb-select">
+                                <option value="message">Show Message</option>
+                                <option value="redirect">Redirect to URL</option>
+                            </select>
+                        </div>
+                        <div class="fb-settings-field" id="settingsRedirectUrlGroup" style="display:none;">
+                            <label class="fb-settings-label" for="settingsRedirectUrl">Redirect URL</label>
+                            <input type="url" id="settingsRedirectUrl" class="fb-settings-input" placeholder="https://example.com/thank-you">
+                        </div>
+                    </div>
+                    <div class="fb-settings-row fb-settings-full" id="settingsConfirmMessageGroup">
+                        <div class="fb-settings-field">
+                            <label class="fb-settings-label" for="settingsConfirmMessage">Success Message</label>
+                            <textarea id="settingsConfirmMessage" class="fb-settings-input fb-settings-textarea" placeholder="Thank you for your submission! We will get back to you shortly."></textarea>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-        document.getElementById('addFieldsPanel').classList.add('d-none');
-        document.getElementById('fieldOptionsPanel').classList.remove('d-none');
+            <!-- Card 4: Access Control & Limits -->
+            <div class="fb-settings-card">
+                <div class="fb-settings-card-header">
+                    <div class="fb-settings-card-icon fb-sicon-limits">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4 class="fb-settings-card-title">Access & Limits</h4>
+                        <p class="fb-settings-card-desc">Control entry rules, date ranges, and form submission thresholds.</p>
+                    </div>
+                </div>
+                <div class="fb-settings-card-body">
+                    <div class="fb-settings-row">
+                        <div class="fb-settings-field">
+                            <label class="fb-settings-label" for="settingsMaxSubmissions">Submission Limit</label>
+                            <input type="number" id="settingsMaxSubmissions" class="fb-settings-input" placeholder="Unlimited" min="1">
+                        </div>
+                        <div class="fb-settings-field">
+                            <label class="fb-settings-label" for="settingsExpiryDate">Expiry Date</label>
+                            <input type="date" id="settingsExpiryDate" class="fb-settings-input">
+                        </div>
+                    </div>
+                    <div class="fb-settings-toggle-row">
+                        <div class="fb-settings-toggle-info">
+                            <h5 class="fb-settings-toggle-title">Login Required</h5>
+                            <p class="fb-settings-toggle-desc">Require users to be authenticated to view and submit the form.</p>
+                        </div>
+                        <label class="fb-toggle">
+                            <input type="checkbox" id="settingsRequireLogin">
+                            <span class="fb-toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
 
-        document.getElementById('addFieldsTab').classList.remove('active');
-        document.getElementById('fieldOptionsTab').classList.add('active');
+    {{-- ═══ Footer ═══ --}}
+    <div class="fb-footer">
+        <div class="fb-footer-left">
+            <button type="button" id="fbCancelBtn" class="fb-btn fb-btn-outline">
+                Cancel
+            </button>
+        </div>
+        <div class="fb-footer-right">
+            <button type="button" id="fbNextBtn" class="fb-btn fb-btn-primary">
+                Next
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+</div>
 
-        document.getElementById('optionLabel').value = field.label;
-        document.getElementById('optionPlaceholder').value = field.placeholder || '';
-        document.getElementById('optionClass').value = field.cssClass || '';
-        document.getElementById('optionRequired').checked = field.required || false;
-        document.getElementById('optionsWrapper').classList.toggle('d-none', !isOptionField);
+{{-- ═══ JSON Preview Modal ═══ --}}
+<div id="fbJsonModal" class="fb-modal-overlay">
+    <div class="fb-modal">
+        <div class="fb-modal-header">
+            <h3 class="fb-modal-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-3px;margin-right:6px;color:#6366f1;">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                </svg>
+                Form JSON Schema
+            </h3>
+            <button type="button" id="fbJsonModalClose" class="fb-modal-close">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="fb-modal-body">
+            <pre id="fbJsonOutput" class="fb-json-output"></pre>
+        </div>
+        <div class="fb-modal-footer">
+            <button type="button" id="fbCopyJsonBtn" class="fb-btn fb-btn-outline">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2"/>
+                    <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+                </svg>
+                Copy
+            </button>
+            <button type="button" id="fbJsonModalCloseBtn" class="fb-btn fb-btn-primary">Done</button>
+        </div>
+    </div>
+</div>
 
-        if (isOptionField) {
-            renderOptionsList(field);
-        }
-        document.getElementById('optionMin').value = field.min || '';
-        document.getElementById('optionMax').value = field.max || '';
-        document.getElementById('optionDefault').value = field.defaultValue || '';
-    }
+{{-- ═══ Delete Confirmation Modal ═══ --}}
+<div id="fbConfirmOverlay" class="fb-confirm-overlay">
+    <div class="fb-confirm-box">
+        <div class="fb-confirm-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/>
+            </svg>
+        </div>
+        <h4 class="fb-confirm-title">Delete Field</h4>
+        <p class="fb-confirm-text">
+            Are you sure you want to remove <strong id="fbConfirmFieldName"></strong>? This action cannot be undone.
+        </p>
+        <div class="fb-confirm-actions">
+            <button type="button" id="fbConfirmCancelBtn" class="fb-confirm-cancel">Cancel</button>
+            <button type="button" id="fbConfirmDeleteBtn" class="fb-confirm-delete">Delete</button>
+        </div>
+    </div>
+</div>
 
-    function duplicateField(id) {
-        const index = formFields.findIndex(field => field.id === id);
-        if (index === -1) return;
+{{-- ═══ Toast Container ═══ --}}
+<div id="fbToastContainer" class="fb-toast-container"></div>
 
-        const copiedField = {
-            ...formFields[index],
-            id: Date.now()
-        };
-
-        formFields.splice(index + 1, 0, copiedField);
-        renderFields();
-    }
-
-    function deleteField(id) {
-        formFields = formFields.filter(field => field.id !== id);
-
-        if (selectedFieldId === id) {
-            selectedFieldId = null;
-            showAddFieldsPanel();
-        }
-
-        renderFields();
-    }
-
-    function updateSelectedField() {
-        const field = formFields.find(item => item.id === selectedFieldId);
-        if (!field) return;
-
-        field.label = document.getElementById('optionLabel').value;
-        field.placeholder = document.getElementById('optionPlaceholder').value;
-        field.cssClass = document.getElementById('optionClass').value;
-        field.required = document.getElementById('optionRequired').checked;
-        field.min = document.getElementById('optionMin').value;
-        field.max = document.getElementById('optionMax').value;
-        field.defaultValue = document.getElementById('optionDefault').value;
-
-        renderFields();
-    }
-
-    document.getElementById('optionLabel').addEventListener('input', updateSelectedField);
-    document.getElementById('optionPlaceholder').addEventListener('input', updateSelectedField);
-    document.getElementById('optionClass').addEventListener('input', updateSelectedField);
-    document.getElementById('optionRequired').addEventListener('change', updateSelectedField);
-
-    document.getElementById('addFieldsTab').addEventListener('click', showAddFieldsPanel);
-    document.getElementById('optionMin').addEventListener('input', updateSelectedField);
-    document.getElementById('optionMax').addEventListener('input', updateSelectedField);
-    document.getElementById('optionDefault').addEventListener('input', updateSelectedField);
-
-    function showAddFieldsPanel() {
-        document.getElementById('addFieldsPanel').classList.remove('d-none');
-        document.getElementById('fieldOptionsPanel').classList.add('d-none');
-
-        document.getElementById('addFieldsTab').classList.add('active');
-        document.getElementById('fieldOptionsTab').classList.remove('active');
-    }
-
-    document.getElementById('nextBtn').addEventListener('click', function () {
-
-        const formSchema = {
-            title: document.getElementById('formTitle').value,
-            fields: formFields
-        };
-
-        document.getElementById('jsonOutput').textContent =
-            JSON.stringify(formSchema, null, 2);
-
-        const modal = new bootstrap.Modal(
-            document.getElementById('jsonModal')
-        );
-
-        modal.show();
-    });
-
-    document.getElementById('cancelBtn').addEventListener('click', function () {
-        if (confirm('Are you sure you want to clear the form?')) {
-            formFields = [];
-            selectedFieldId = null;
-
-            document.getElementById('formTitle').value = '';
-            document.getElementById('titleCount').innerText = '0';
-
-            showAddFieldsPanel();
-            renderFields();
-        }
-    });
-
-    function moveUp(id) {
-        const index = formFields.findIndex(f => f.id === id);
-
-        if (index <= 0) return;
-
-        [formFields[index], formFields[index - 1]] =
-        [formFields[index - 1], formFields[index]];
-
-        renderFields();
-    }
-
-    function moveDown(id) {
-        const index = formFields.findIndex(f => f.id === id);
-
-        if (index === -1 || index === formFields.length - 1) return;
-
-        [formFields[index], formFields[index + 1]] =
-        [formFields[index + 1], formFields[index]];
-
-        renderFields();
-    }
-</script>
+{{-- ═══ Scripts ═══ --}}
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@1.15.6/Sortable.min.js"></script>
+<script src="{{ asset('js/form-builder.js') }}"></script>
 @endsection
